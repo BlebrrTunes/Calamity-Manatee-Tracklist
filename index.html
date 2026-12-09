@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRACKLIST LEAK</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: 650px;
+  text-align: center;
+}
+
+.tag {
+  color: #ff3333;
+  font-size: 12px;
+  letter-spacing: 4px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: clamp(38px, 9vw, 68px);
+  margin: 15px 0 5px;
+  letter-spacing: -3px;
+}
+
+.subtitle {
+  color: #888;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.timer-box {
+  margin: 35px 0;
+  padding: 25px;
+  background: #151515;
+  border: 1px solid #333;
+  border-radius: 12px;
+}
+
+.timer-label {
+  color: #999;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+#timer {
+  font-size: clamp(35px, 10vw, 55px);
+  font-weight: bold;
+  margin: 12px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+#status {
+  color: #ff3333;
+  font-size: 12px;
+}
+
+.tracklist {
+  margin-top: 25px;
+  text-align: left;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 15px;
+  margin: 8px 0;
+  background: #151515;
+  border: 1px solid #292929;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.track.revealed {
+  border-color: #555;
+  animation: reveal 0.7s ease;
+}
+
+.track-name {
+  font-weight: bold;
+}
+
+.track-number {
+  color: #777;
+  margin-right: 15px;
+}
+
+.track-state {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #777;
+}
+
+.revealed .track-state {
+  color: #55dd88;
+}
+
+@keyframes reveal {
+  0% {
+    transform: scale(0.97);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.release {
+  margin-top: 40px;
+  padding: 25px;
+  border-top: 1px solid #333;
+}
+
+.release h2 {
+  font-size: 20px;
+}
+
+#releaseTimer {
+  font-size: 25px;
+  font-weight: bold;
+  color: #ff3333;
+}
+
+footer {
+  color: #555;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="tag">⚠ INFORMATION LEAKED ⚠</div>
+
+  <h1>THE TRACKLIST</h1>
+  <div class="subtitle">11 SONGS. ONE ALBUM.</div>
+
+  <div class="timer-box">
+
+    <div class="timer-label" id="timerLabel">
+      NEXT TRACK REVEAL IN
+    </div>
+
+    <div id="timer">LOADING...</div>
+
+    <div id="status">LEAK IN PROGRESS</div>
+
+  </div>
+
+  <div class="tracklist" id="tracklist"></div>
+
+  <div class="release">
+
+    <h2>ALBUM RELEASE</h2>
+
+    <div id="releaseTimer">LOADING...</div>
+
+    <p class="subtitle">SATURDAY</p>
+
+  </div>
+
+  <footer>UNAUTHORIZED TRACKLIST ACCESS</footer>
+
+</div>
+
+<script>
+
+// ==================================
+// SONG TITLES
+// ==================================
+
+const songs = [
+  "647 (Intro)",
+  "Escape Room Feat. NeoTunes",
+  "Insane",
+  "Tung",
+  "Addiction (Interlude)",
+  "Blizzard",
+  "Enlargement",
+  "My Throne",
+  "Bet on Black",
+  "Thunderclap",
+  "Dinner"
+];
+
+
+// ==================================
+// TRACK REVEAL SCHEDULE
+// CENTRAL STANDARD TIME
+// ==================================
+
+const schedule = [
+  "2026-12-09T18:00:00-06:00",
+  "2026-12-09T20:00:00-06:00",
+  "2026-12-10T08:00:00-06:00",
+  "2026-12-10T09:30:00-06:00",
+  "2026-12-10T11:00:00-06:00",
+  "2026-12-10T12:30:00-06:00",
+  "2026-12-10T14:00:00-06:00",
+  "2026-12-10T15:30:00-06:00",
+  "2026-12-10T17:00:00-06:00",
+  "2026-12-10T18:30:00-06:00",
+  "2026-12-10T20:00:00-06:00"
+];
+
+
+// ==================================
+// ALBUM RELEASE COUNTDOWN
+// ==================================
+
+const releaseDate = new Date(
+  "2026-12-12T00:00:00-06:00"
+);
+
+
+// ==================================
+// CREATE TRACKLIST
+// ==================================
+
+const dates = schedule.map(date => new Date(date));
+
+const tracklist = document.getElementById("tracklist");
+
+songs.forEach((song, i) => {
+
+  const div = document.createElement("div");
+
+  div.className = "track";
+  div.id = "track" + i;
+
+  div.innerHTML = `
+    <div>
+      <span class="track-number">
+        ${String(i + 1).padStart(2, "0")}
+      </span>
+
+      <span class="track-name">???</span>
+    </div>
+
+    <span class="track-state">LOCKED</span>
+  `;
+
+  tracklist.appendChild(div);
+
+});
+
+
+// ==================================
+// COUNTDOWN FUNCTION
+// ==================================
+
+function formatTime(ms) {
+
+  const total = Math.max(0, Math.floor(ms / 1000));
+
+  const days = Math.floor(total / 86400);
+
+  const hours = Math.floor((total % 86400) / 3600);
+
+  const minutes = Math.floor((total % 3600) / 60);
+
+  const seconds = total % 60;
+
+  return (
+    (days ? days + "d " : "") +
+    String(hours).padStart(2, "0") + ":" +
+    String(minutes).padStart(2, "0") + ":" +
+    String(seconds).padStart(2, "0")
+  );
+
+}
+
+
+// ==================================
+// UPDATE WEBSITE
+// ==================================
+
+function update() {
+
+  const now = new Date();
+
+  let revealed = 0;
+
+  dates.forEach((date, i) => {
+
+    if (now >= date) {
+
+      revealed++;
+
+      const track = document.getElementById("track" + i);
+
+      if (!track.classList.contains("revealed")) {
+
+        track.classList.add("revealed");
+
+        track.querySelector(".track-name").textContent =
+          songs[i];
+
+        track.querySelector(".track-state").textContent =
+          "REVEALED";
+
+      }
+
+    }
+
+  });
+
+
+  // NEXT SONG COUNTDOWN
+
+  const next = dates.find(date => now < date);
+
+  if (next) {
+
+    document.getElementById("timerLabel").textContent =
+      "NEXT TRACK REVEAL IN";
+
+    document.getElementById("status").textContent =
+      revealed + " / 11 TRACKS REVEALED";
+
+    document.getElementById("timer").textContent =
+      formatTime(next - now);
+
+  } else {
+
+    document.getElementById("timerLabel").textContent =
+      "TRACKLIST FULLY REVEALED";
+
+    document.getElementById("timer").textContent =
+      "11 / 11";
+
+    document.getElementById("status").textContent =
+      "THE LEAK IS COMPLETE";
+
+  }
+
+
+  // ALBUM RELEASE COUNTDOWN
+
+  const remaining = releaseDate - now;
+
+  document.getElementById("releaseTimer").textContent =
+    remaining > 0
+      ? formatTime(remaining)
+      : "OUT NOW";
+
+}
+
+
+// ==================================
+// RUN EVERY SECOND
+// ==================================
+
+update();
+
+setInterval(update, 1000);
+
+</script>
+
+</body>
+</html>
