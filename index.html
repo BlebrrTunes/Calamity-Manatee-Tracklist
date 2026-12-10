@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TRACKLIST LEAK</title>
+<title>CALAMITY MANATEE</title>
 
 <style>
 * {
@@ -39,6 +39,13 @@ h1 {
   font-size: clamp(38px, 9vw, 68px);
   margin: 15px 0 5px;
   letter-spacing: -3px;
+}
+
+.album-caption {
+  color: #888;
+  font-size: 13px;
+  font-style: italic;
+  margin: 8px 0 25px;
 }
 
 .subtitle {
@@ -88,6 +95,7 @@ h1 {
   border: 1px solid #292929;
   border-radius: 8px;
   transition: 0.3s;
+  gap: 12px;
 }
 
 .track.revealed {
@@ -108,6 +116,15 @@ h1 {
   font-size: 10px;
   letter-spacing: 1px;
   color: #777;
+  white-space: nowrap;
+}
+
+.track-countdown {
+  color: #ff3333;
+  font-size: 13px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .revealed .track-state {
@@ -156,7 +173,8 @@ footer {
 
   <div class="tag">⚠ INFORMATION LEAKED ⚠</div>
 
-  <h1>THE TRACKLIST</h1>
+  <h1>CALAMITY MANATEE</h1>
+  <div class="album-caption">BlebrrTunes' most experimental album</div>
   <div class="subtitle">11 SONGS. ONE ALBUM.</div>
 
   <div class="timer-box">
@@ -261,6 +279,10 @@ songs.forEach((song, i) => {
       <span class="track-name">???</span>
     </div>
 
+    <div class="track-countdown" id="trackTimer${i}">
+      LOADING...
+    </div>
+
     <span class="track-state">LOCKED</span>
   `;
 
@@ -307,11 +329,12 @@ function update() {
 
   dates.forEach((date, i) => {
 
+    const track = document.getElementById("track" + i);
+    const trackTimer = document.getElementById("trackTimer" + i);
+
     if (now >= date) {
 
       revealed++;
-
-      const track = document.getElementById("track" + i);
 
       if (!track.classList.contains("revealed")) {
 
@@ -324,6 +347,12 @@ function update() {
           "REVEALED";
 
       }
+
+      trackTimer.textContent = "";
+
+    } else {
+
+      trackTimer.textContent = formatTime(date - now);
 
     }
 
@@ -380,6 +409,9 @@ update();
 setInterval(update, 1000);
 
 </script>
+
+</body>
+</html>
 
 </body>
 </html>
