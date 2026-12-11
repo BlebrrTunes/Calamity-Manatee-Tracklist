@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,76 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calamity Manatee | Tracklist</title>
 <style>
-*{box-sizing:border-box}
-body{background:#080808;color:#fff;font-family:Arial,sans-serif;text-align:center;margin:0;padding:35px 15px}
-.container{max-width:1000px;margin:auto}
-.warning{color:#ff3333;font-size:14px;font-weight:bold;letter-spacing:3px;margin-bottom:22px}
-h1{font-size:42px;margin:10px 0}
-.album-caption{color:#999;font-size:14px;margin-bottom:30px}
-.subtitle{color:#ff3333;font-weight:bold;letter-spacing:2px;margin-bottom:25px}
-.section-title{color:#ff3333;font-size:13px;letter-spacing:2px;margin:38px 0 15px}
-.countdown-box{background:#151515;border:1px solid #333;border-radius:10px;padding:22px;margin:15px 0}
-.countdown{font-size:30px;font-weight:bold;color:white;font-variant-numeric:tabular-nums}
-.track{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#141414;border:1px solid #292929;border-radius:8px;padding:15px;margin:9px 0;text-align:left}
-.track-number{color:#ff3333;font-weight:bold;min-width:25px}
-.track-name{flex:1;font-weight:bold}
-.track-timer{color:#999;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.revealed .track-name{color:white}
-.revealed .track-timer{color:#ff3333}
-.secret-reveal{margin-top:38px;padding:25px;background:#101010;border:1px solid #292929;border-radius:10px}
-.secret-reveal h2{font-size:17px;letter-spacing:2px;color:#ff3333}
-.secret-message{font-size:22px;font-weight:bold;margin-top:20px}
-.footer{color:#555;font-size:11px;margin-top:45px}
-.error{color:#ff7777;font-size:13px;margin-top:12px}
-.tier-panel{background:#101010;border:1px solid #292929;border-radius:12px;padding:20px;margin:15px 0 28px;text-align:left}
-.tier-intro{text-align:center;color:#aaa;font-size:13px;line-height:1.6;margin:0 auto 20px;max-width:680px}
-.login-box{max-width:420px;margin:0 auto;text-align:center}
-.field{width:100%;padding:13px 14px;background:#080808;border:1px solid #444;border-radius:7px;color:#fff;font-size:15px;margin:6px 0 12px}
-.field:focus{outline:1px solid #ff3333;border-color:#ff3333}
-.btn{background:#e22b2b;color:white;border:0;border-radius:7px;padding:12px 18px;font-weight:bold;cursor:pointer;margin:5px}
-.btn.secondary{background:#292929}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.login-label{font-size:12px;color:#aaa;display:block;text-align:left}
-.tier-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
-.tier-toolbar select{background:#171717;color:white;border:1px solid #444;border-radius:7px;padding:10px;min-width:190px}
-.tier-status{color:#aaa;font-size:12px;min-height:18px;margin:8px 0}
-.tier-row{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:stretch;margin:9px 0}
-.tier-label{display:flex;align-items:center;justify-content:center;border-radius:7px;font-size:21px;font-weight:bold;background:#292929;min-height:105px}
-.tier-row[data-tier="S"] .tier-label{background:#ff5555;color:#171717}
-.tier-row[data-tier="A"] .tier-label{background:#ff9b45;color:#171717}
-.tier-row[data-tier="B"] .tier-label{background:#f2d35c;color:#171717}
-.tier-row[data-tier="C"] .tier-label{background:#85c978;color:#171717}
-.tier-row[data-tier="D"] .tier-label{background:#65a9e8;color:#171717}
-.tier-row[data-tier="F"] .tier-label{background:#a78be8;color:#171717}
-.tier-drop{min-height:105px;border:1px dashed #444;border-radius:7px;background:#151515;padding:7px;display:flex;gap:8px;flex-wrap:wrap;align-content:flex-start;transition:border-color .15s,background .15s}
-.tier-drop.over{border-color:#ff3333;background:#211010}
-.song-card{width:104px;cursor:grab;user-select:none;text-align:center;background:#202020;border:1px solid #393939;border-radius:6px;padding:5px;font-size:10px;font-weight:bold;overflow:hidden}
-.song-card:active{cursor:grabbing}
-.song-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px;margin-bottom:5px;background:#090909}
-.song-card.selected{outline:2px solid #ff3333}
-.song-card[draggable="false"]{cursor:default}
-.pool-title{font-size:12px;color:#aaa;letter-spacing:1px;margin:18px 0 8px}
-.song-pool{min-height:110px;border:1px dashed #444;border-radius:7px;background:#151515;padding:8px;display:flex;gap:8px;flex-wrap:wrap}
-.view-only .tier-drop{border-style:solid}
-.view-only .song-card{cursor:default}
-.empty-note{color:#666;font-size:12px;padding:12px}
-.hidden{display:none!important}
-.legend{color:#777;font-size:11px;text-align:center;margin:12px 0}
-.community-summary{color:#aaa;font-size:12px;margin:8px 0 14px;text-align:center}
-.tier-actions{text-align:center;margin-top:15px}
-.small-note{font-size:11px;color:#666;line-height:1.5;margin-top:10px;text-align:center}
-@media(max-width:600px){
-body{padding:25px 10px}
-h1{font-size:32px}
-.tier-panel{padding:12px}
-.tier-row{grid-template-columns:42px 1fr;gap:6px}
-.tier-label{font-size:17px;min-height:88px}
-.tier-drop{min-height:88px;gap:5px;padding:5px}
-.song-card{width:82px;font-size:9px;padding:4px}
-.countdown{font-size:25px}
-.tier-toolbar{justify-content:center}
-.tier-toolbar>*{width:100%}
-}
+*{box-sizing:border-box}body{background:#080808;color:#fff;font-family:Arial,sans-serif;text-align:center;margin:0;padding:35px 15px}.container{max-width:1000px;margin:auto}.warning{color:#ff3333;font-size:14px;font-weight:bold;letter-spacing:3px;margin-bottom:22px}h1{font-size:42px;margin:10px 0}.album-caption{color:#999;font-size:14px;margin-bottom:30px}.subtitle{color:#ff3333;font-weight:bold;letter-spacing:2px;margin-bottom:25px}.section-title{color:#ff3333;font-size:13px;letter-spacing:2px;margin:38px 0 15px}.countdown-box{background:#151515;border:1px solid #333;border-radius:10px;padding:22px;margin:15px 0}.countdown{font-size:30px;font-weight:bold;color:white;font-variant-numeric:tabular-nums}.track{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#141414;border:1px solid #292929;border-radius:8px;padding:15px;margin:9px 0;text-align:left}.track-number{color:#ff3333;font-weight:bold;min-width:25px}.track-name{flex:1;font-weight:bold}.track-timer{color:#999;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}.revealed .track-name{color:white}.revealed .track-timer{color:#ff3333}.secret-reveal{margin-top:38px;padding:25px;background:#101010;border:1px solid #292929;border-radius:10px}.secret-reveal h2{font-size:17px;letter-spacing:2px;color:#ff3333}.secret-message{font-size:22px;font-weight:bold;margin-top:20px}.footer{color:#555;font-size:11px;margin-top:45px}.error{color:#ff7777;font-size:13px;margin-top:12px}.tier-panel{background:#101010;border:1px solid #292929;border-radius:12px;padding:20px;margin:15px 0 28px;text-align:left}.tier-intro{text-align:center;color:#aaa;font-size:13px;line-height:1.6;margin:0 auto 20px;max-width:680px}.login-box{max-width:420px;margin:0 auto;text-align:center}.field{width:100%;padding:13px 14px;background:#080808;border:1px solid #444;border-radius:7px;color:#fff;font-size:15px;margin:6px 0 12px}.field:focus{outline:1px solid #ff3333;border-color:#ff3333}.btn{background:#e22b2b;color:white;border:0;border-radius:7px;padding:12px 18px;font-weight:bold;cursor:pointer;margin:5px}.btn.secondary{background:#292929}.btn:disabled{opacity:.45;cursor:not-allowed}.login-label{font-size:12px;color:#aaa;display:block;text-align:left}.tier-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.tier-toolbar select{background:#171717;color:white;border:1px solid #444;border-radius:7px;padding:10px;min-width:190px}.tier-status{color:#aaa;font-size:12px;min-height:18px;margin:8px 0}.tier-row{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:stretch;margin:9px 0}.tier-label{display:flex;align-items:center;justify-content:center;border-radius:7px;font-size:21px;font-weight:bold;background:#292929;min-height:105px}
+.tier-row[data-tier="S"] .tier-label{background:#ff5555;color:#171717}.tier-row[data-tier="A"] .tier-label{background:#ff9b45;color:#171717}.tier-row[data-tier="B"] .tier-label{background:#f2d35c;color:#171717}.tier-row[data-tier="C"] .tier-label{background:#85c978;color:#171717}.tier-row[data-tier="D"] .tier-label{background:#65a9e8;color:#171717}.tier-row[data-tier="F"] .tier-label{background:#a78be8;color:#171717}.tier-drop{min-height:105px;border:1px dashed #444;border-radius:7px;background:#151515;padding:7px;display:flex;gap:8px;flex-wrap:wrap;align-content:flex-start;transition:border-color .15s,background .15s}.tier-drop.over{border-color:#ff3333;background:#211010}.song-card{width:104px;cursor:grab;user-select:none;text-align:center;background:#202020;border:1px solid #393939;border-radius:6px;padding:5px;font-size:10px;font-weight:bold;overflow:hidden}.song-card:active{cursor:grabbing}.song-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px;margin-bottom:5px;background:#090909}.song-card.selected{outline:2px solid #ff3333}.song-card[draggable="false"]{cursor:default}.pool-title{font-size:12px;color:#aaa;letter-spacing:1px;margin:18px 0 8px}.song-pool{min-height:110px;border:1px dashed #444;border-radius:7px;background:#151515;padding:8px;display:flex;gap:8px;flex-wrap:wrap}.view-only .tier-drop{border-style:solid}.view-only .song-card{cursor:default}.empty-note{color:#666;font-size:12px;padding:12px}.hidden{display:none!important}.legend{color:#777;font-size:11px;text-align:center;margin:12px 0}.community-summary{color:#aaa;font-size:12px;margin:8px 0 14px;text-align:center}.tier-actions{text-align:center;margin-top:15px}.small-note{font-size:11px;color:#666;line-height:1.5;margin-top:10px;text-align:center}@media(max-width:600px){body{padding:25px 10px}h1{font-size:32px}.tier-panel{padding:12px}.tier-row{grid-template-columns:42px 1fr;gap:6px}.tier-label{font-size:17px;min-height:88px}.tier-drop{min-height:88px;gap:5px;padding:5px}.song-card{width:82px;font-size:9px;padding:4px}.countdown{font-size:25px}.tier-toolbar{justify-content:center}.tier-toolbar>*{width:100%}}
+
+/* CINEMATIC ALBUM RELEASE */
+body.cinematic-mode{padding:0;overflow:hidden}body.cinematic-mode .container{display:none}
+#cinematic{display:none;position:fixed;inset:0;z-index:9999;overflow:hidden;background:#050505 url('Calamity%20Manatee.png') center center/cover no-repeat;color:#fff;text-align:center;align-items:center;justify-content:center;padding:24px;font-family:Arial,sans-serif}
+#cinematic::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.28),rgba(0,0,0,.88)),linear-gradient(0deg,rgba(70,0,0,.35),rgba(0,0,0,.35));}
+#cinematic.active{display:flex}
+.cine-content{position:relative;z-index:2;width:min(100%,1000px);text-shadow:0 3px 18px #000}
+.cine-kicker{font-size:clamp(11px,2vw,15px);letter-spacing:.55em;color:#ff5555;font-weight:900;margin-bottom:22px}
+.cine-count{font-size:clamp(64px,17vw,190px);line-height:.95;font-weight:1000;letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:#fff}
+.cine-sub{font-size:clamp(12px,2.5vw,20px);letter-spacing:.35em;color:#ddd;margin-top:22px;font-weight:bold}
+.cine-warning{min-height:34px;margin-top:24px;color:#ff3434;font-weight:1000;font-size:clamp(13px,3vw,25px);letter-spacing:.18em}
+#cinematic.intense{animation:cineShake .16s infinite}
+#cinematic.intense::before{background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(90,0,0,.35),rgba(0,0,0,.65)),radial-gradient(ellipse,transparent 10%,rgba(0,0,0,.88) 100%)}
+#cinematic.final-seconds{animation:cineFlash .55s steps(2,end) infinite,cineShake .08s infinite}
+#cinematic.final-seconds .cine-count{color:#ff2929;text-shadow:0 0 12px #f00,0 0 45px #f00,4px 0 #fff,-4px 0 #700}
+#cinematic.final-seconds .cine-kicker{color:#fff;text-shadow:0 0 15px #f00}
+#cinematic.released{animation:none}
+#cinematic.released::before{background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.82))}
+#cinematic.released .cine-count{font-size:clamp(36px,8vw,88px);letter-spacing:.02em;color:#fff;text-shadow:0 0 24px #d00}
+.cine-listen{display:inline-block;margin-top:34px;padding:17px 36px;background:#e21d1d;color:#fff;text-decoration:none;font-weight:1000;letter-spacing:.2em;border:1px solid #ff7777;border-radius:4px;box-shadow:0 0 28px rgba(255,0,0,.5);transition:transform .2s,background .2s}
+.cine-listen:hover{background:#ff3030;transform:scale(1.06)}
+@keyframes cineShake{0%{transform:translate(0,0)}25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,2px)}100%{transform:translate(-1px,-2px)}}
+@keyframes cineFlash{0%,100%{filter:brightness(1)}50%{filter:brightness(1.55)}}
+@media(prefers-reduced-motion:reduce){#cinematic.intense,#cinematic.final-seconds{animation:none}.cine-listen{transition:none}}
+
 </style>
 </head>
 <body>
@@ -97,13 +53,7 @@ h1{font-size:32px}
 
     <div id="loginArea" class="login-box">
       <label class="login-label" for="username">YOUR NAME</label>
-      <select id="username" class="field">
-        <option value="">Choose your name</option>
-        <option>Noah</option>
-        <option>Cam</option>
-        <option>Dylan</option>
-        <option>Arian</option>
-      </select>
+      <select id="username" class="field"><option value="">Choose your name</option><option>Noah</option><option>Cam</option><option>Dylan</option><option>Arian</option></select>
       <label class="login-label" for="password">PASSWORD</label>
       <input id="password" class="field" type="password" placeholder="Enter your password" autocomplete="current-password">
       <button class="btn" id="loginButton">LOG IN</button>
@@ -120,13 +70,7 @@ h1{font-size:32px}
       </div>
       <div class="tier-toolbar">
         <label for="rankingView" style="font-size:12px;color:#aaa">VIEW RANKINGS</label>
-        <select id="rankingView">
-          <option value="community">Combined community list</option>
-          <option value="Noah">Noah</option>
-          <option value="Cam">Cam</option>
-          <option value="Dylan">Dylan</option>
-          <option value="Arian">Arian</option>
-        </select>
+        <select id="rankingView"><option value="community">Combined community list</option><option value="Noah">Noah</option><option value="Cam">Cam</option><option value="Dylan">Dylan</option><option value="Arian">Arian</option></select>
       </div>
       <div id="communitySummary" class="community-summary"></div>
       <div id="tierBoard"></div>
@@ -157,10 +101,68 @@ h1{font-size:32px}
   <div class="error" id="errorMessage"></div>
   <div class="footer">BLEBRRTUNES • 2026</div>
 </div>
+
+<div id="cinematic" aria-live="assertive" aria-label="Calamity Manatee album release countdown">
+  <div class="cine-content">
+    <div class="cine-kicker" id="cineKicker">BLEBRRTUNES PRESENTS</div>
+    <div class="cine-count" id="cineCount">10:00</div>
+    <div class="cine-sub" id="cineSub">THE WAIT IS ALMOST OVER</div>
+    <div class="cine-warning" id="cineWarning"></div>
+    <a class="cine-listen" id="cineListen" href="https://audiomack.com/blebrrtunes/album/calamity-manatee" target="_blank" rel="noopener" style="display:none">LISTEN NOW</a>
+  </div>
+</div>
+
 <script>
 const API_URL = "https://calamity-manatee.blebrrtunes.workers.dev/";
 const TOTAL_TRACKS = 11;
 const RELEASE_DATE = new Date("2026-12-12T12:00:00-06:00");
+const CINEMATIC_START = new Date("2026-12-12T11:50:00-06:00");
+const PREVIEW_MODE = new URLSearchParams(location.search).has("preview");
+const PREVIEW_START = Date.now() + 10000; // Preview starts in 10 seconds when ?preview is added.
+function updateCinematic(){
+  const now=Date.now();
+  const start=PREVIEW_MODE?PREVIEW_START:CINEMATIC_START.getTime();
+  const end=PREVIEW_MODE?PREVIEW_START+600000:RELEASE_DATE.getTime();
+  if(now<start)return;
+  const overlay=document.getElementById("cinematic");
+  if(!overlay)return;
+  overlay.classList.add("active");
+  document.body.classList.add("cinematic-mode");
+  const remaining=Math.max(0,end-now);
+  const elapsed=now-start;
+  const count=document.getElementById("cineCount");
+  const kicker=document.getElementById("cineKicker");
+  const sub=document.getElementById("cineSub");
+  const warning=document.getElementById("cineWarning");
+  const listen=document.getElementById("cineListen");
+  if(remaining<=0){
+    overlay.classList.remove("intense","final-seconds");overlay.classList.add("released");
+    kicker.textContent="THE WAIT IS OVER";count.textContent="CALAMITY MANATEE";sub.textContent="IS HERE.";
+    warning.textContent="11 SONGS. ONE ALBUM.";listen.style.display="inline-block";
+    return;
+  }
+  const seconds=Math.ceil(remaining/1000);
+  const mm=String(Math.floor(seconds/60)).padStart(2,"0");
+  const ss=String(seconds%60).padStart(2,"0");
+  count.textContent=mm+":"+ss;
+  listen.style.display="none";
+  if(elapsed<300000){
+    overlay.classList.remove("intense","final-seconds");
+    kicker.textContent="BLEBRRTUNES PRESENTS";sub.textContent="THE WAIT IS ALMOST OVER";warning.textContent="";
+  }else if(remaining>60000){
+    overlay.classList.add("intense");overlay.classList.remove("final-seconds");
+    kicker.textContent="SOMETHING IS COMING";sub.textContent="DON'T LOOK AWAY";
+    const messages=["SIGNAL DETECTED","SYSTEM INSTABILITY","IT'S GETTING CLOSER","PREPARE FOR IMPACT"];
+    warning.textContent=messages[Math.floor(now/1700)%messages.length];
+  }else if(remaining>10000){
+    overlay.classList.add("intense");overlay.classList.remove("final-seconds");
+    kicker.textContent="FINAL MINUTE";sub.textContent="THIS IS IT";warning.textContent="CALAMITY IS IMMINENT";
+  }else{
+    overlay.classList.add("final-seconds");overlay.classList.remove("intense");
+    kicker.textContent="";sub.textContent="";warning.textContent="";count.textContent=String(Math.max(1,Math.ceil(remaining/1000)));
+  }
+}
+
 const TIERS = ["S", "A", "B", "C", "D", "F"];
 const SONGS = [
   {title:"647 (Intro)", image:"01-647-intro.jpg"},
@@ -175,7 +177,6 @@ const SONGS = [
   {title:"Thunderclap", image:"10-thunderclap.jpg"},
   {title:"Dinner", image:"11-dinner.jpg"}
 ];
-
 let serverData = null;
 let sessionToken = localStorage.getItem("cm_tier_token") || "";
 let currentUser = localStorage.getItem("cm_tier_user") || "";
@@ -203,7 +204,7 @@ function removeSong(index){for(const t of TIERS)currentList[t]=currentList[t].fi
 function putSong(index,tier){removeSong(index);if(tier!=="pool")currentList[tier].push(index);selectedSong=null;renderBoard();}
 function setupDropZone(zone,tier){if(!editing)return;zone.addEventListener("dragover",e=>{e.preventDefault();zone.classList.add("over");});zone.addEventListener("dragleave",()=>zone.classList.remove("over"));zone.addEventListener("drop",e=>{e.preventDefault();zone.classList.remove("over");const raw=e.dataTransfer.getData("text/plain");const index=Number(raw);if(Number.isInteger(index)&&index>=0&&index<11)putSong(index,tier);});zone.addEventListener("click",()=>{if(selectedSong!==null)putSong(selectedSong,tier);});}
 function renderBoard(){const board=document.getElementById("tierBoard");board.innerHTML="";board.classList.toggle("view-only",!editing);for(const tier of TIERS){const row=document.createElement("div");row.className="tier-row";row.dataset.tier=tier;const label=document.createElement("div");label.className="tier-label";label.textContent=tier;const drop=document.createElement("div");drop.className="tier-drop";const indices=currentList[tier]||[];if(indices.length){indices.forEach(i=>drop.appendChild(makeSongCard(i,editing)));}else{const empty=document.createElement("div");empty.className="empty-note";empty.textContent=editing?"Drop songs here":"No songs in this tier";drop.appendChild(empty);}setupDropZone(drop,tier);row.append(label,drop);board.appendChild(row);}
-if(editing){const pool=document.getElementById("songPool");pool.innerHTML="";const used=new Set(TIERS.flatMap(t=>currentList[t]));const remaining=SONGS.map((_,i)=>i).filter(i=>!used.has(i));if(remaining.length){remaining.forEach(i=>pool.appendChild(makeSongCard(i,true)));}else{const note=document.createElement("div");note.className="empty-note";note.textContent="All 11 songs are ranked!";pool.appendChild(note);}setupDropZone(pool,"pool");document.getElementById("editControls").classList.remove("hidden");}else{document.getElementById("editControls").classList.add("hidden");}}
+ if(editing){const pool=document.getElementById("songPool");pool.innerHTML="";const used=new Set(TIERS.flatMap(t=>currentList[t]));const remaining=SONGS.map((_,i)=>i).filter(i=>!used.has(i));if(remaining.length){remaining.forEach(i=>pool.appendChild(makeSongCard(i,true)));}else{const note=document.createElement("div");note.className="empty-note";note.textContent="All 11 songs are ranked!";pool.appendChild(note);}setupDropZone(pool,"pool");document.getElementById("editControls").classList.remove("hidden");}else{document.getElementById("editControls").classList.add("hidden");}}
 function rankingsToCommunity(all){const score={S:5,A:4,B:3,C:2,D:1,F:0};const names=["F","D","C","B","A","S"];const points=Array(11).fill(0),counts=Array(11).fill(0);Object.values(all).forEach(r=>{if(!r)return;for(const t of TIERS){(r[t]||[]).forEach(i=>{points[i]+=score[t];counts[i]++;});}});const averages=points.map((p,i)=>counts[i]?p/counts[i]:null);const result=emptyRankings();averages.forEach((avg,i)=>{if(avg===null)return;const tier=names.reduce((best,t)=>Math.abs(score[t]-avg)<Math.abs(score[best]-avg)?t:best,"F");result[tier].push(i);});for(const t of TIERS)result[t].sort((a,b)=>averages[b]-averages[a]);return {result,averages,participants:Object.keys(all).length};}
 async function loadPublicRankings(){try{const response=await api("rankings");if(!response.ok)throw Error("Could not load rankings.");const data=await response.json();savedRankings={};savedUpdatedAt={};(data.rankings||[]).forEach(entry=>{savedRankings[entry.username]=entry.rankings;savedUpdatedAt[entry.username]=entry.updatedAt;});renderSelectedView();}catch(e){setStatus("appStatus","Couldn't load shared rankings. Please refresh.");}}
 function renderSelectedView(){const selector=document.getElementById("rankingView");const mode=selector.value;displayedMode=mode;editing=!!currentUser&&mode===currentUser&&document.getElementById("editControls").dataset.enabled==="true";if(mode==="community"){const combined=rankingsToCommunity(savedRankings);currentList=cloneRankings(combined.result);document.getElementById("communitySummary").textContent=combined.participants+" of 4 participants have submitted a list. Combined tiers use the average score from all submitted rankings.";}else{currentList=cloneRankings(savedRankings[mode]||emptyRankings());document.getElementById("communitySummary").textContent=savedRankings[mode]?"Last updated: "+(savedUpdatedAt[mode]?new Date(savedUpdatedAt[mode]).toLocaleString():"recently"):mode+" hasn't submitted a ranking yet.";}renderBoard();}
@@ -211,17 +212,9 @@ function enableEditing(){if(!currentUser)return;document.getElementById("ranking
 async function login(){const username=document.getElementById("username").value;const password=document.getElementById("password").value;if(!username||!password){setStatus("loginStatus","Choose your name and enter your password.");return;}const button=document.getElementById("loginButton");button.disabled=true;setStatus("loginStatus","Checking login...");try{const response=await api("login",{method:"POST",body:JSON.stringify({username,password})});const data=await response.json();if(!response.ok)throw Error(data.error||"Login failed.");currentUser=data.username;sessionToken=data.token;localStorage.setItem("cm_tier_user",currentUser);localStorage.setItem("cm_tier_token",sessionToken);document.getElementById("password").value="";showLoggedIn();await loadPublicRankings();enableEditing();setStatus("appStatus","You're signed in. Arrange your songs and save when you're done.");}catch(e){setStatus("loginStatus",e.message);}finally{button.disabled=false;}}
 async function saveRanking(){if(!currentUser||!sessionToken)return;if(!allAssigned(currentList)){setStatus("appStatus","You still have songs outside the tiers. Place all 11 before saving.");return;}const button=document.getElementById("saveButton");button.disabled=true;setStatus("appStatus","Saving your ranking...");try{const response=await api("save",{method:"POST",headers:{Authorization:"Bearer "+sessionToken},body:JSON.stringify({rankings:currentList})});const data=await response.json();if(!response.ok)throw Error(data.error||"Couldn't save your ranking.");savedRankings[currentUser]=cloneRankings(currentList);savedUpdatedAt[currentUser]=new Date().toISOString();setStatus("appStatus","Your ranking has been saved! You can edit it anytime.");renderSelectedView();document.getElementById("rankingView").value=currentUser;document.getElementById("editControls").dataset.enabled="true";editing=true;renderBoard();}catch(e){setStatus("appStatus",e.message);if(e.message.toLowerCase().includes("session"))showLoggedOut();}finally{button.disabled=false;}}
 
-document.getElementById("loginButton").addEventListener("click",login);
-document.getElementById("password").addEventListener("keydown",e=>{if(e.key==="Enter")login();});
-document.getElementById("logoutButton").addEventListener("click",()=>{document.getElementById("editControls").dataset.enabled="false";showLoggedOut();document.getElementById("rankingView").value="community";renderSelectedView();setStatus("loginStatus","You are logged out.");});
-document.getElementById("editMyList").addEventListener("click",enableEditing);
-document.getElementById("saveButton").addEventListener("click",saveRanking);
-document.getElementById("rankingView").addEventListener("change",()=>{document.getElementById("editControls").dataset.enabled="false";editing=false;renderSelectedView();});
-getUpdates();
-setInterval(getUpdates,1000);
-setInterval(()=>{updateLocalCountdowns();if(serverData){serverData.nextRevealMs=Math.max(0,serverData.nextRevealMs-1000);serverData.trackTimers.forEach(t=>t.remainingMs=Math.max(0,t.remainingMs-1000));serverData.secretRemainingMs=Math.max(0,serverData.secretRemainingMs-1000);renderTracks();}},1000);
-document.getElementById("rankingView").value="community";
-renderSelectedView();
+document.getElementById("loginButton").addEventListener("click",login);document.getElementById("password").addEventListener("keydown",e=>{if(e.key==="Enter")login();});document.getElementById("logoutButton").addEventListener("click",()=>{document.getElementById("editControls").dataset.enabled="false";showLoggedOut();document.getElementById("rankingView").value="community";renderSelectedView();setStatus("loginStatus","You are logged out.");});document.getElementById("editMyList").addEventListener("click",enableEditing);document.getElementById("saveButton").addEventListener("click",saveRanking);document.getElementById("rankingView").addEventListener("change",()=>{document.getElementById("editControls").dataset.enabled="false";editing=false;renderSelectedView();});
+getUpdates();updateCinematic();setInterval(updateCinematic,100);setInterval(getUpdates,1000);setInterval(()=>{updateLocalCountdowns();if(serverData){serverData.nextRevealMs=Math.max(0,serverData.nextRevealMs-1000);serverData.trackTimers.forEach(t=>t.remainingMs=Math.max(0,t.remainingMs-1000));serverData.secretRemainingMs=Math.max(0,serverData.secretRemainingMs-1000);renderTracks();}},1000);
+document.getElementById("rankingView").value="community";renderSelectedView();
 loadPublicRankings();
 if(sessionToken&&currentUser){showLoggedIn();loadPublicRankings().then(()=>{document.getElementById("editControls").dataset.enabled="false";document.getElementById("rankingView").value="community";renderSelectedView();setStatus("appStatus","Your session is still active. Choose EDIT MY LIST to update your ranking.");});}
 </script>
