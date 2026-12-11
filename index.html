@@ -1,325 +1,153 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calamity Manatee | Tracklist</title>
-
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    background: #080808;
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    margin: 0;
-    padding: 35px 15px;
-}
-
-.container {
-    max-width: 650px;
-    margin: auto;
-}
-
-.warning {
-    color: #ff3333;
-    font-size: 14px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    margin-bottom: 22px;
-}
-
-h1 {
-    font-size: 42px;
-    margin: 10px 0;
-}
-
-.album-caption {
-    color: #999;
-    font-size: 14px;
-    margin-bottom: 30px;
-}
-
-.subtitle {
-    color: #ff3333;
-    font-weight: bold;
-    letter-spacing: 2px;
-    margin-bottom: 25px;
-}
-
-.section-title {
-    color: #ff3333;
-    font-size: 13px;
-    letter-spacing: 2px;
-    margin: 35px 0 15px;
-}
-
-.countdown-box {
-    background: #151515;
-    border: 1px solid #333;
-    border-radius: 10px;
-    padding: 22px;
-    margin: 15px 0;
-}
-
-.countdown {
-    font-size: 30px;
-    font-weight: bold;
-    color: white;
-    font-variant-numeric: tabular-nums;
-}
-
-.track {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    background: #141414;
-    border: 1px solid #292929;
-    border-radius: 8px;
-    padding: 15px;
-    margin: 9px 0;
-    text-align: left;
-}
-
-.track-number {
-    color: #ff3333;
-    font-weight: bold;
-    min-width: 25px;
-}
-
-.track-name {
-    flex: 1;
-    font-weight: bold;
-}
-
-.track-timer {
-    color: #999;
-    font-size: 12px;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-}
-
-.revealed .track-name {
-    color: white;
-}
-
-.revealed .track-timer {
-    color: #ff3333;
-}
-
-.secret-reveal {
-    margin-top: 70px;
-    padding: 25px;
-    background: #101010;
-    border: 1px solid #292929;
-    border-radius: 10px;
-}
-
-.secret-reveal h2 {
-    font-size: 17px;
-    letter-spacing: 2px;
-    color: #ff3333;
-}
-
-.secret-message {
-    font-size: 22px;
-    font-weight: bold;
-    margin-top: 20px;
-}
-
-.footer {
-    color: #555;
-    font-size: 11px;
-    margin-top: 45px;
-}
-
-.error {
-    color: #ff5555;
-    font-size: 12px;
-    margin-top: 15px;
-}
+*{box-sizing:border-box}body{background:#080808;color:#fff;font-family:Arial,sans-serif;text-align:center;margin:0;padding:35px 15px}.container{max-width:1000px;margin:auto}.warning{color:#ff3333;font-size:14px;font-weight:bold;letter-spacing:3px;margin-bottom:22px}h1{font-size:42px;margin:10px 0}.album-caption{color:#999;font-size:14px;margin-bottom:30px}.subtitle{color:#ff3333;font-weight:bold;letter-spacing:2px;margin-bottom:25px}.section-title{color:#ff3333;font-size:13px;letter-spacing:2px;margin:38px 0 15px}.countdown-box{background:#151515;border:1px solid #333;border-radius:10px;padding:22px;margin:15px 0}.countdown{font-size:30px;font-weight:bold;color:white;font-variant-numeric:tabular-nums}.track{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#141414;border:1px solid #292929;border-radius:8px;padding:15px;margin:9px 0;text-align:left}.track-number{color:#ff3333;font-weight:bold;min-width:25px}.track-name{flex:1;font-weight:bold}.track-timer{color:#999;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}.revealed .track-name{color:white}.revealed .track-timer{color:#ff3333}.secret-reveal{margin-top:38px;padding:25px;background:#101010;border:1px solid #292929;border-radius:10px}.secret-reveal h2{font-size:17px;letter-spacing:2px;color:#ff3333}.secret-message{font-size:22px;font-weight:bold;margin-top:20px}.footer{color:#555;font-size:11px;margin-top:45px}.error{color:#ff7777;font-size:13px;margin-top:12px}.tier-panel{background:#101010;border:1px solid #292929;border-radius:12px;padding:20px;margin:15px 0 28px;text-align:left}.tier-intro{text-align:center;color:#aaa;font-size:13px;line-height:1.6;margin:0 auto 20px;max-width:680px}.login-box{max-width:420px;margin:0 auto;text-align:center}.field{width:100%;padding:13px 14px;background:#080808;border:1px solid #444;border-radius:7px;color:#fff;font-size:15px;margin:6px 0 12px}.field:focus{outline:1px solid #ff3333;border-color:#ff3333}.btn{background:#e22b2b;color:white;border:0;border-radius:7px;padding:12px 18px;font-weight:bold;cursor:pointer;margin:5px}.btn.secondary{background:#292929}.btn:disabled{opacity:.45;cursor:not-allowed}.login-label{font-size:12px;color:#aaa;display:block;text-align:left}.tier-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}.tier-toolbar select{background:#171717;color:white;border:1px solid #444;border-radius:7px;padding:10px;min-width:190px}.tier-status{color:#aaa;font-size:12px;min-height:18px;margin:8px 0}.tier-row{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:stretch;margin:9px 0}.tier-label{display:flex;align-items:center;justify-content:center;border-radius:7px;font-size:21px;font-weight:bold;background:#292929;min-height:105px}.tier-drop{min-height:105px;border:1px dashed #444;border-radius:7px;background:#151515;padding:7px;display:flex;gap:8px;flex-wrap:wrap;align-content:flex-start;transition:border-color .15s,background .15s}.tier-drop.over{border-color:#ff3333;background:#211010}.song-card{width:104px;cursor:grab;user-select:none;text-align:center;background:#202020;border:1px solid #393939;border-radius:6px;padding:5px;font-size:10px;font-weight:bold;overflow:hidden}.song-card:active{cursor:grabbing}.song-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px;margin-bottom:5px;background:#090909}.song-card.selected{outline:2px solid #ff3333}.song-card[draggable="false"]{cursor:default}.pool-title{font-size:12px;color:#aaa;letter-spacing:1px;margin:18px 0 8px}.song-pool{min-height:110px;border:1px dashed #444;border-radius:7px;background:#151515;padding:8px;display:flex;gap:8px;flex-wrap:wrap}.view-only .tier-drop{border-style:solid}.view-only .song-card{cursor:default}.empty-note{color:#666;font-size:12px;padding:12px}.hidden{display:none!important}.legend{color:#777;font-size:11px;text-align:center;margin:12px 0}.community-summary{color:#aaa;font-size:12px;margin:8px 0 14px;text-align:center}.tier-actions{text-align:center;margin-top:15px}.small-note{font-size:11px;color:#666;line-height:1.5;margin-top:10px;text-align:center}.admin-area{margin:18px auto 4px;max-width:420px;text-align:center}.admin-toggle{background:transparent;color:#666;border:1px solid #333;border-radius:6px;padding:8px 13px;font-size:11px;letter-spacing:1px;cursor:pointer}.admin-panel{margin-top:12px;padding:14px;background:#151515;border:1px solid #393939;border-radius:8px}.admin-panel p{font-size:11px;color:#888;line-height:1.5}.admin-status{font-size:12px;color:#aaa;min-height:18px;margin-top:8px}@media(max-width:600px){body{padding:25px 10px}h1{font-size:32px}.tier-panel{padding:12px}.tier-row{grid-template-columns:42px 1fr;gap:6px}.tier-label{font-size:17px;min-height:88px}.tier-drop{min-height:88px;gap:5px;padding:5px}.song-card{width:82px;font-size:9px;padding:4px}.countdown{font-size:25px}.tier-toolbar{justify-content:center}.tier-toolbar>*{width:100%}}
 </style>
 </head>
-
 <body>
 <div class="container">
+  <div class="warning">⚠ INFORMATION LEAKED ⚠</div>
+  <h1>CALAMITY MANATEE</h1>
+  <div class="album-caption">BlebrrTunes' most experimental album</div>
+  <div class="subtitle">11 SONGS. ONE ALBUM.</div>
 
-    <div class="warning">⚠ INFORMATION LEAKED ⚠</div>
+  <div class="section-title">ALBUM RELEASE</div>
+  <div class="countdown-box">
+    <div class="countdown" id="albumCountdown">Loading...</div>
+    <div style="color:#999;font-size:12px;margin-top:10px">SATURDAY, DECEMBER 12 • 12:00 PM CST</div>
+  </div>
 
-    <h1>CALAMITY MANATEE</h1>
-    <div class="album-caption">BlebrrTunes' most experimental album</div>
+  <div class="section-title">COMMUNITY TIER LIST</div>
+  <section class="tier-panel" id="communityTierList">
+    <p class="tier-intro">Rank all 11 songs from S tier to F tier. Sign in with your assigned password to create and update your list. Everyone can view the individual lists and the combined community ranking.</p>
 
-    <div class="subtitle">11 SONGS. ONE ALBUM.</div>
-
-    <div class="section-title">NEXT TRACK REVEAL</div>
-    <div class="countdown-box">
-        <div class="countdown" id="nextCountdown">Loading...</div>
+    <div id="loginArea" class="login-box">
+      <label class="login-label" for="username">YOUR NAME</label>
+      <select id="username" class="field"><option value="">Choose your name</option><option>Noah</option><option>Cam</option><option>Dylan</option><option>Arian</option></select>
+      <label class="login-label" for="password">PASSWORD</label>
+      <input id="password" class="field" type="password" placeholder="Enter your password" autocomplete="current-password">
+      <button class="btn" id="loginButton">LOG IN</button>
+      <div class="tier-status" id="loginStatus" role="status"></div>
     </div>
 
-    <div class="section-title">TRACKLIST</div>
-    <div id="tracklist"></div>
-
-    <div class="section-title">ALBUM RELEASE</div>
-    <div class="countdown-box">
-        <div class="countdown" id="albumCountdown">Loading...</div>
-        <div style="color:#999; font-size:12px; margin-top:10px;">
-            SATURDAY, DECEMBER 12 • 12:00 PM CST
+    <div id="tierApp">
+      <div class="tier-toolbar">
+        <div id="loggedInAs" class="hidden" style="font-size:13px;color:#ddd"></div>
+        <div>
+          <button class="btn secondary hidden" id="editMyList">EDIT MY LIST</button>
+          <button class="btn secondary hidden" id="logoutButton">LOG OUT</button>
         </div>
+      </div>
+      <div class="tier-toolbar">
+        <label for="rankingView" style="font-size:12px;color:#aaa">VIEW RANKINGS</label>
+        <select id="rankingView"><option value="community">Combined community list</option><option value="Noah">Noah</option><option value="Cam">Cam</option><option value="Dylan">Dylan</option><option value="Arian">Arian</option></select>
+      </div>
+      <div id="communitySummary" class="community-summary"></div>
+      <div id="tierBoard"></div>
+      <div id="editControls" class="hidden">
+        <div class="pool-title">UNRANKED SONGS — DRAG THESE INTO A TIER</div>
+        <div class="song-pool" id="songPool" data-tier="pool"></div>
+        <div class="legend">Drag a cover into a tier. On phones, tap a cover and then tap the tier you want.</div>
+        <div class="tier-actions"><button class="btn" id="saveButton">SAVE MY TIER LIST</button></div>
+      </div>
+      <div class="tier-status" id="appStatus" role="status"></div>
     </div>
-
-    <div class="secret-reveal">
-        <h2>???</h2>
-        <div style="color:#777; font-size:12px;">
-            SOMETHING ELSE IS COMING...
-        </div>
-        <div class="countdown" id="secretCountdown" style="margin-top:20px;">
-            Loading...
-        </div>
-        <div class="secret-message" id="secretMessage"></div>
+    <div class="small-note">Your latest saved list replaces your previous one. Rankings are shared publicly with the other participants.</div>
+    <div class="admin-area">
+      <button class="admin-toggle" id="adminToggle" type="button">ADMIN RESET</button>
+      <div class="admin-panel hidden" id="adminPanel">
+        <p>ADMIN ONLY — this clears all four saved tier lists. Participant accounts and countdowns will not be affected.</p>
+        <input class="field" id="adminPassword" type="password" placeholder="Master admin password" autocomplete="off">
+        <button class="btn" id="adminResetButton" type="button">WIPE ALL RANKINGS</button>
+        <div class="admin-status" id="adminStatus" role="status"></div>
+      </div>
     </div>
+  </section>
 
-    <div class="error" id="errorMessage"></div>
+  <div class="secret-reveal">
+    <h2>???</h2>
+    <div style="color:#777;font-size:12px">SOMETHING ELSE IS COMING...</div>
+    <div class="countdown" id="secretCountdown" style="margin-top:20px">Loading...</div>
+    <div class="secret-message" id="secretMessage"></div>
+  </div>
 
-    <div class="footer">BLEBRRTUNES • 2026</div>
+  <div class="section-title">TRACKLIST</div>
+  <div id="tracklist"></div>
 
+  <div class="section-title">NEXT TRACK REVEAL</div>
+  <div class="countdown-box"><div class="countdown" id="nextCountdown">Loading...</div></div>
+
+  <div class="error" id="errorMessage"></div>
+  <div class="footer">BLEBRRTUNES • 2026</div>
 </div>
-
 <script>
 const API_URL = "https://calamity-manatee.blebrrtunes.workers.dev/";
-
 const TOTAL_TRACKS = 11;
 const RELEASE_DATE = new Date("2026-12-12T12:00:00-06:00");
-
+const TIERS = ["S", "A", "B", "C", "D", "F"];
+const SONGS = [
+  {title:"647 (Intro)", image:"01-647-intro.jpg"},
+  {title:"Escape Room Feat. NeoTunes", image:"02-escape-room.jpg"},
+  {title:"Insane", image:"03-insane.jpg"},
+  {title:"Tung", image:"04-tung.jpg"},
+  {title:"Addiction (Interlude)", image:"05-addiction-interlude.jpg"},
+  {title:"Blizzard", image:"06-blizzard.jpg"},
+  {title:"Enlargement", image:"07-enlargement.jpg"},
+  {title:"My Throne", image:"08-my-throne.jpg"},
+  {title:"Bet on Black", image:"09-bet-on-black.jpg"},
+  {title:"Thunderclap", image:"10-thunderclap.jpg"},
+  {title:"Dinner", image:"11-dinner.jpg"}
+];
 let serverData = null;
+let sessionToken = localStorage.getItem("cm_tier_token") || "";
+let currentUser = localStorage.getItem("cm_tier_user") || "";
+let savedRankings = {};
+let savedUpdatedAt = {};
+let currentList = emptyRankings();
+let editing = false;
+let selectedSong = null;
+let draggedSong = null;
+let displayedMode = "community";
 
-function formatTime(ms) {
-    ms = Math.max(0, ms);
+function emptyRankings(){return {S:[],A:[],B:[],C:[],D:[],F:[]};}
+function formatTime(ms){ms=Math.max(0,ms);const t=Math.floor(ms/1000),d=Math.floor(t/86400),h=Math.floor((t%86400)/3600),m=Math.floor((t%3600)/60),s=t%60;const p=n=>String(n).padStart(2,"0");return d>0?`${d}d ${p(h)}:${p(m)}:${p(s)}`:`${p(h)}:${p(m)}:${p(s)}`;}
+function renderTracks(){if(!serverData)return;const revealed=new Map(serverData.revealed.map(t=>[t.index,t.title]));const box=document.getElementById("tracklist");box.innerHTML="";for(let i=0;i<TOTAL_TRACKS;i++){const title=revealed.get(i),timer=serverData.trackTimers[i];const row=document.createElement("div");row.className="track"+(title?" revealed":"");const number=document.createElement("span");number.className="track-number";number.textContent=String(i+1).padStart(2,"0");const name=document.createElement("span");name.className="track-name";name.textContent=title||"???";const countdown=document.createElement("span");countdown.className="track-timer";countdown.textContent=title?"REVEALED":formatTime(timer.remainingMs);row.append(number,name,countdown);box.appendChild(row);}document.getElementById("nextCountdown").textContent=serverData.nextRevealMs>0?formatTime(serverData.nextRevealMs):"ALL TRACKS REVEALED";}
+function updateLocalCountdowns(){const now=Date.now();document.getElementById("albumCountdown").textContent=formatTime(RELEASE_DATE.getTime()-now);if(serverData){document.getElementById("secretCountdown").textContent=serverData.secretRevealed?" ":formatTime(serverData.secretRemainingMs);document.getElementById("secretMessage").textContent=serverData.secretMessage||"";if(serverData.secretRevealed)document.querySelector(".secret-reveal h2").textContent="SURPRISE";}}
+async function getUpdates(){try{const r=await fetch(API_URL,{cache:"no-store"});if(!r.ok)throw Error();serverData=await r.json();renderTracks();updateLocalCountdowns();document.getElementById("errorMessage").textContent="";}catch{document.getElementById("errorMessage").textContent="Unable to connect to the reveal server. Please refresh.";}}
+async function api(path,options={}){const headers={"Content-Type":"application/json",...(options.headers||{})};return fetch(API_URL+path.replace(/^\//,""),{...options,headers});}
+function setStatus(id,message){document.getElementById(id).textContent=message;}
+function showLoggedIn(){document.getElementById("loginArea").classList.add("hidden");document.getElementById("tierApp").classList.remove("hidden");document.getElementById("loggedInAs").classList.remove("hidden");document.getElementById("editMyList").classList.remove("hidden");document.getElementById("logoutButton").classList.remove("hidden");document.getElementById("loggedInAs").textContent="SIGNED IN AS "+currentUser.toUpperCase();}
+function showLoggedOut(){document.getElementById("loginArea").classList.remove("hidden");document.getElementById("tierApp").classList.remove("hidden");document.getElementById("loggedInAs").classList.add("hidden");document.getElementById("editMyList").classList.add("hidden");document.getElementById("logoutButton").classList.add("hidden");document.getElementById("editControls").dataset.enabled="false";editing=false;currentUser="";sessionToken="";localStorage.removeItem("cm_tier_token");localStorage.removeItem("cm_tier_user");}
+function cloneRankings(r){const copy=emptyRankings();for(const t of TIERS)copy[t]=Array.isArray(r?.[t])?[...r[t]]:[];return copy;}
+function allAssigned(r){return TIERS.reduce((n,t)=>n+r[t].length,0)===11;}
+function makeSongCard(index,draggable){const song=SONGS[index];const card=document.createElement("div");card.className="song-card"+(selectedSong===index?" selected":"");card.draggable=!!draggable;card.dataset.song=String(index);const img=document.createElement("img");img.src="covers/"+song.image;img.alt=song.title;img.loading="lazy";img.onerror=()=>{img.alt="Image unavailable";img.style.opacity=".25";};const title=document.createElement("div");title.textContent=song.title;card.append(img,title);if(draggable){card.addEventListener("dragstart",e=>{draggedSong=index;e.dataTransfer.setData("text/plain",String(index));e.dataTransfer.effectAllowed="move";});card.addEventListener("click",()=>{selectedSong=selectedSong===index?null:index;renderBoard();});}return card;}
+function removeSong(index){for(const t of TIERS)currentList[t]=currentList[t].filter(x=>x!==index);}
+function putSong(index,tier){removeSong(index);if(tier!=="pool")currentList[tier].push(index);selectedSong=null;renderBoard();}
+function setupDropZone(zone,tier){if(!editing)return;zone.addEventListener("dragover",e=>{e.preventDefault();zone.classList.add("over");});zone.addEventListener("dragleave",()=>zone.classList.remove("over"));zone.addEventListener("drop",e=>{e.preventDefault();zone.classList.remove("over");const raw=e.dataTransfer.getData("text/plain");const index=Number(raw);if(Number.isInteger(index)&&index>=0&&index<11)putSong(index,tier);});zone.addEventListener("click",()=>{if(selectedSong!==null)putSong(selectedSong,tier);});}
+function renderBoard(){const board=document.getElementById("tierBoard");board.innerHTML="";board.classList.toggle("view-only",!editing);for(const tier of TIERS){const row=document.createElement("div");row.className="tier-row";const label=document.createElement("div");label.className="tier-label";label.textContent=tier;const drop=document.createElement("div");drop.className="tier-drop";const indices=currentList[tier]||[];if(indices.length){indices.forEach(i=>drop.appendChild(makeSongCard(i,editing)));}else{const empty=document.createElement("div");empty.className="empty-note";empty.textContent=editing?"Drop songs here":"No songs in this tier";drop.appendChild(empty);}setupDropZone(drop,tier);row.append(label,drop);board.appendChild(row);}
+ if(editing){const pool=document.getElementById("songPool");pool.innerHTML="";const used=new Set(TIERS.flatMap(t=>currentList[t]));const remaining=SONGS.map((_,i)=>i).filter(i=>!used.has(i));if(remaining.length){remaining.forEach(i=>pool.appendChild(makeSongCard(i,true)));}else{const note=document.createElement("div");note.className="empty-note";note.textContent="All 11 songs are ranked!";pool.appendChild(note);}setupDropZone(pool,"pool");document.getElementById("editControls").classList.remove("hidden");}else{document.getElementById("editControls").classList.add("hidden");}}
+function rankingsToCommunity(all){const score={S:5,A:4,B:3,C:2,D:1,F:0};const names=["F","D","C","B","A","S"];const points=Array(11).fill(0),counts=Array(11).fill(0);Object.values(all).forEach(r=>{if(!r)return;for(const t of TIERS){(r[t]||[]).forEach(i=>{points[i]+=score[t];counts[i]++;});}});const averages=points.map((p,i)=>counts[i]?p/counts[i]:null);const result=emptyRankings();averages.forEach((avg,i)=>{if(avg===null)return;const tier=names.reduce((best,t)=>Math.abs(score[t]-avg)<Math.abs(score[best]-avg)?t:best,"F");result[tier].push(i);});for(const t of TIERS)result[t].sort((a,b)=>averages[b]-averages[a]);return {result,averages,participants:Object.keys(all).length};}
+async function loadPublicRankings(){try{const response=await api("rankings");if(!response.ok)throw Error("Could not load rankings.");const data=await response.json();savedRankings={};savedUpdatedAt={};(data.rankings||[]).forEach(entry=>{savedRankings[entry.username]=entry.rankings;savedUpdatedAt[entry.username]=entry.updatedAt;});renderSelectedView();}catch(e){setStatus("appStatus","Couldn't load shared rankings. Please refresh.");}}
+function renderSelectedView(){const selector=document.getElementById("rankingView");const mode=selector.value;displayedMode=mode;editing=!!currentUser&&mode===currentUser&&document.getElementById("editControls").dataset.enabled==="true";if(mode==="community"){const combined=rankingsToCommunity(savedRankings);currentList=cloneRankings(combined.result);document.getElementById("communitySummary").textContent=combined.participants+" of 4 participants have submitted a list. Combined tiers use the average score from all submitted rankings.";}else{currentList=cloneRankings(savedRankings[mode]||emptyRankings());document.getElementById("communitySummary").textContent=savedRankings[mode]?"Last updated: "+new Date(savedUpdatedAt[mode]||Date.now()).toLocaleString():mode+" hasn't submitted a ranking yet.";}renderBoard();}
+function enableEditing(){if(!currentUser)return;document.getElementById("rankingView").value=currentUser;document.getElementById("editControls").dataset.enabled="true";editing=true;currentList=cloneRankings(savedRankings[currentUser]||emptyRankings());renderBoard();setStatus("appStatus","Drag each cover into a tier. Tap a cover, then a tier, on mobile.");}
+async function login(){const username=document.getElementById("username").value;const password=document.getElementById("password").value;if(!username||!password){setStatus("loginStatus","Choose your name and enter your password.");return;}const button=document.getElementById("loginButton");button.disabled=true;setStatus("loginStatus","Checking login...");try{const response=await api("login",{method:"POST",body:JSON.stringify({username,password})});const data=await response.json();if(!response.ok)throw Error(data.error||"Login failed.");currentUser=data.username;sessionToken=data.token;localStorage.setItem("cm_tier_user",currentUser);localStorage.setItem("cm_tier_token",sessionToken);document.getElementById("password").value="";showLoggedIn();await loadPublicRankings();enableEditing();setStatus("appStatus","You're signed in. Arrange your songs and save when you're done.");}catch(e){setStatus("loginStatus",e.message);}finally{button.disabled=false;}}
+async function saveRanking(){if(!currentUser||!sessionToken)return;if(!allAssigned(currentList)){setStatus("appStatus","You still have songs outside the tiers. Place all 11 before saving.");return;}const button=document.getElementById("saveButton");button.disabled=true;setStatus("appStatus","Saving your ranking...");try{const response=await api("save",{method:"POST",headers:{Authorization:"Bearer "+sessionToken},body:JSON.stringify({rankings:currentList})});const data=await response.json();if(!response.ok)throw Error(data.error||"Couldn't save your ranking.");savedRankings[currentUser]=cloneRankings(currentList);setStatus("appStatus","Your ranking has been saved! You can edit it anytime.");renderSelectedView();document.getElementById("rankingView").value=currentUser;document.getElementById("editControls").dataset.enabled="true";editing=true;renderBoard();}catch(e){setStatus("appStatus",e.message);if(e.message.toLowerCase().includes("session"))showLoggedOut();}finally{button.disabled=false;}}
 
-    const totalSeconds = Math.floor(ms / 1000);
-    const days = Math.floor(totalSeconds / 86400);
-    const hours = Math.floor((totalSeconds % 86400) / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
+async function runAdminReset(){const password=document.getElementById("adminPassword").value;if(!password){setStatus("adminStatus","Enter the master password first.");return;}if(!confirm("Are you sure? This permanently deletes all four saved tier lists. This cannot be undone."))return;const button=document.getElementById("adminResetButton");button.disabled=true;setStatus("adminStatus","Checking password and clearing rankings...");try{const response=await api("admin-reset",{method:"POST",body:JSON.stringify({password})});const data=await response.json();if(!response.ok)throw Error(data.error||"Reset failed.");savedRankings={};savedUpdatedAt={};document.getElementById("adminPassword").value="";document.getElementById("rankingView").value="community";document.getElementById("editControls").dataset.enabled="false";editing=false;renderSelectedView();setStatus("adminStatus","All saved rankings have been cleared. Everyone can now start fresh.");}catch(e){setStatus("adminStatus",e.message);}finally{button.disabled=false;}}
 
-    const pad = n => String(n).padStart(2, "0");
+document.getElementById("adminToggle").addEventListener("click",()=>{document.getElementById("adminPanel").classList.toggle("hidden");});
+document.getElementById("adminResetButton").addEventListener("click",runAdminReset);
+document.getElementById("adminPassword").addEventListener("keydown",e=>{if(e.key==="Enter")runAdminReset();});
 
-    if (days > 0) {
-        return `${days}d ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
-    }
-
-    return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
-}
-
-function renderTracks() {
-    if (!serverData) return;
-
-    const revealed = new Map(
-        serverData.revealed.map(track => [track.index, track.title])
-    );
-
-    const container = document.getElementById("tracklist");
-
-    container.innerHTML = "";
-
-    for (let i = 0; i < TOTAL_TRACKS; i++) {
-        const title = revealed.get(i);
-        const timer = serverData.trackTimers[i];
-
-        const row = document.createElement("div");
-        row.className = "track" + (title ? " revealed" : "");
-
-        const number = document.createElement("span");
-        number.className = "track-number";
-        number.textContent = String(i + 1).padStart(2, "0");
-
-        const name = document.createElement("span");
-        name.className = "track-name";
-        name.textContent = title || "???";
-
-        const countdown = document.createElement("span");
-        countdown.className = "track-timer";
-        countdown.textContent = title
-            ? "REVEALED"
-            : formatTime(timer.remainingMs);
-
-        row.append(number, name, countdown);
-        container.appendChild(row);
-    }
-
-    document.getElementById("nextCountdown").textContent =
-        serverData.nextRevealMs > 0
-            ? formatTime(serverData.nextRevealMs)
-            : "ALL TRACKS REVEALED";
-}
-
-function updateLocalCountdowns() {
-    const now = Date.now();
-
-    document.getElementById("albumCountdown").textContent =
-        formatTime(RELEASE_DATE.getTime() - now);
-
-    if (serverData) {
-        document.getElementById("secretCountdown").textContent =
-            serverData.secretRevealed
-                ? " "
-                : formatTime(serverData.secretRemainingMs);
-
-        document.getElementById("secretMessage").textContent =
-            serverData.secretMessage || "";
-
-        if (serverData.secretRevealed) {
-            document.querySelector(".secret-reveal h2").textContent =
-                "SURPRISE";
-        }
-    }
-}
-
-async function getUpdates() {
-    try {
-        const response = await fetch(API_URL, { cache: "no-store" });
-
-        if (!response.ok) {
-            throw new Error("Server returned an error.");
-        }
-
-        serverData = await response.json();
-
-        renderTracks();
-        updateLocalCountdowns();
-
-        document.getElementById("errorMessage").textContent = "";
-    } catch (error) {
-        document.getElementById("errorMessage").textContent =
-            "Unable to connect to the reveal server. Please refresh.";
-    }
-}
-
-getUpdates();
-
-setInterval(getUpdates, 1000);
-setInterval(() => {
-    updateLocalCountdowns();
-
-    if (serverData) {
-        serverData.nextRevealMs = Math.max(0, serverData.nextRevealMs - 1000);
-
-        serverData.trackTimers.forEach(timer => {
-            timer.remainingMs = Math.max(0, timer.remainingMs - 1000);
-        });
-
-        serverData.secretRemainingMs =
-            Math.max(0, serverData.secretRemainingMs - 1000);
-
-        renderTracks();
-    }
-}, 1000);
+document.getElementById("loginButton").addEventListener("click",login);document.getElementById("password").addEventListener("keydown",e=>{if(e.key==="Enter")login();});document.getElementById("logoutButton").addEventListener("click",()=>{document.getElementById("editControls").dataset.enabled="false";showLoggedOut();document.getElementById("rankingView").value="community";renderSelectedView();setStatus("loginStatus","You are logged out.");});document.getElementById("editMyList").addEventListener("click",enableEditing);document.getElementById("saveButton").addEventListener("click",saveRanking);document.getElementById("rankingView").addEventListener("change",()=>{document.getElementById("editControls").dataset.enabled="false";editing=false;renderSelectedView();});
+getUpdates();setInterval(getUpdates,1000);setInterval(()=>{updateLocalCountdowns();if(serverData){serverData.nextRevealMs=Math.max(0,serverData.nextRevealMs-1000);serverData.trackTimers.forEach(t=>t.remainingMs=Math.max(0,t.remainingMs-1000));serverData.secretRemainingMs=Math.max(0,serverData.secretRemainingMs-1000);renderTracks();}},1000);
+document.getElementById("editControls").dataset.enabled="false";
+if(sessionToken&&currentUser){showLoggedIn();loadPublicRankings().then(()=>{document.getElementById("editControls").dataset.enabled="false";document.getElementById("rankingView").value="community";renderSelectedView();setStatus("appStatus","Your session is still active. Choose EDIT MY LIST to update your ranking.");});}
+else{showLoggedOut();loadPublicRankings();}
 </script>
-
 </body>
 </html>
